@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { HERO_VIDEO_URL } from '../components/HeroSection';
 import { Navbar, type PanelKey } from '../components/Navbar';
 import { ShinyText } from '../components/ShinyText';
+import { SEND_ERROR, sendContact } from '../lib/sendContact';
 
 interface ContactoPageProps {
   activePanel: PanelKey;
@@ -18,8 +19,9 @@ export function ContactoPage({ activePanel, onOpenPanel }: ContactoPageProps) {
   });
   const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
@@ -35,7 +37,16 @@ export function ContactoPage({ activePanel, onOpenPanel }: ContactoPageProps) {
     }
 
     setFormError('');
-    setSubmitted(true);
+    setSending(true);
+    try {
+      await sendContact(formData);
+      setSubmitted(true);
+    } catch (error) {
+      console.error(error);
+      setFormError(SEND_ERROR);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -217,9 +228,10 @@ export function ContactoPage({ activePanel, onOpenPanel }: ContactoPageProps) {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="group inline-flex items-center gap-3 bg-black hover:bg-gray-900 text-white rounded-full px-6 md:px-8 py-3 md:py-4 text-sm md:text-base font-medium border border-gray-700/80 transition-colors duration-200 cursor-pointer"
+                      disabled={sending}
+                      className="group inline-flex items-center gap-3 bg-black hover:bg-gray-900 text-white rounded-full px-6 md:px-8 py-3 md:py-4 text-sm md:text-base font-medium border border-gray-700/80 transition-colors duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                     >
-                      <span>Agenda una conversación</span>
+                      <span>{sending ? 'Enviando…' : 'Agenda una conversación'}</span>
                       <ArrowRight
                         className="w-4 h-4 md:w-5 md:h-5 transition-transform duration-200 group-hover:translate-x-1"
                         aria-hidden="true"

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import type { PanelKey } from './Navbar';
+import { SEND_ERROR, sendContact } from '../lib/sendContact';
 
 interface PanelModalProps {
   activePanel: PanelKey;
@@ -17,6 +18,7 @@ export function PanelModal({ activePanel, onChangePanel }: PanelModalProps) {
   });
   const [formError, setFormError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -35,7 +37,7 @@ export function PanelModal({ activePanel, onChangePanel }: PanelModalProps) {
     }
   }, [activePanel]);
 
-  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
@@ -51,7 +53,16 @@ export function PanelModal({ activePanel, onChangePanel }: PanelModalProps) {
     }
 
     setFormError('');
-    setSubmitted(true);
+    setSending(true);
+    try {
+      await sendContact(formData);
+      setSubmitted(true);
+    } catch (error) {
+      console.error(error);
+      setFormError(SEND_ERROR);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -290,9 +301,10 @@ export function PanelModal({ activePanel, onChangePanel }: PanelModalProps) {
                     <div className="pt-1 flex justify-end">
                       <button
                         type="submit"
-                        className="group inline-flex items-center gap-2 bg-black hover:bg-gray-900 text-white rounded-full px-6 py-3 text-sm font-medium border border-gray-700 transition-colors cursor-pointer"
+                        disabled={sending}
+                        className="group inline-flex items-center gap-2 bg-black hover:bg-gray-900 text-white rounded-full px-6 py-3 text-sm font-medium border border-gray-700 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
                       >
-                        <span>Enviar solicitud</span>
+                        <span>{sending ? 'Enviando…' : 'Enviar solicitud'}</span>
                         <ArrowRight
                           className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                           aria-hidden="true"
