@@ -1,0 +1,6 @@
+{
+  "name": "DesignPro",
+  "description": "Transformación digital paso a paso para pymes en Colombia con IA, automatización y educación en diseño de producto.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
