@@ -27,7 +27,7 @@ export function Navbar({ activePanel, onOpenPanel }: NavbarProps) {
   return (
     <>
       <header className="flex items-center justify-between gap-8 shrink-0">
-        {/* Logo: Circular 2px white border with filled white LL + Consulting */}
+        {/* Logo: Circular 2px white border with filled white VL + Consulting */}
         <Link
           to="/"
           onClick={handleRouteClick}
