@@ -32,19 +32,19 @@ export function Navbar({ activePanel, onOpenPanel }: NavbarProps) {
           to="/"
           onClick={handleRouteClick}
           className="inline-flex items-center gap-3 text-white hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full pr-2"
-          aria-label="LL Consulting - Inicio"
+          aria-label="VL Consulting - Inicio"
         >
           <span className="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center shrink-0">
             <svg
-              width="18"
+              width="20"
               height="16"
-              viewBox="0 0 18 16"
+              viewBox="0 0 20 16"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
             >
               <path
-                d="M1 1.5H4.2V11.2H8.5V14.2H1V1.5ZM9.8 1.5H13V11.2H17V14.2H9.8V1.5Z"
+                d="M0.8 1.5H3.7L5.3 9.8L6.9 1.5H9.8L6.7 14.2H3.9L0.8 1.5ZM11.4 1.5H14.4V11.3H19.2V14.2H11.4V1.5Z"
                 fill="#FFFFFF"
               />
             </svg>
@@ -150,15 +150,15 @@ export function Navbar({ activePanel, onOpenPanel }: NavbarProps) {
               >
                 <span className="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center">
                   <svg
-                    width="18"
+                    width="20"
                     height="16"
-                    viewBox="0 0 18 16"
+                    viewBox="0 0 20 16"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true"
                   >
                     <path
-                      d="M1 1.5H4.2V11.2H8.5V14.2H1V1.5ZM9.8 1.5H13V11.2H17V14.2H9.8V1.5Z"
+                      d="M0.8 1.5H3.7L5.3 9.8L6.9 1.5H9.8L6.7 14.2H3.9L0.8 1.5ZM11.4 1.5H14.4V11.3H19.2V14.2H11.4V1.5Z"
                       fill="#FFFFFF"
                     />
                   </svg>

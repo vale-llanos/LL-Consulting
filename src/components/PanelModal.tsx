@@ -90,7 +90,7 @@ export function PanelModal({ activePanel, onChangePanel }: PanelModalProps) {
             <div className="flex items-start justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs text-[#64CEFB] tracking-tight mb-1">
-                  LL Consulting
+                  VL Consulting
                 </p>
                 <h2
                   id="panel-heading"
