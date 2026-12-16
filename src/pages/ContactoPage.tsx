@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { HERO_VIDEO_URL } from '../components/HeroSection';
+import { BackgroundVideo } from '../components/BackgroundVideo';
 import { Navbar, type PanelKey } from '../components/Navbar';
 import { ShinyText } from '../components/ShinyText';
 import { SEND_ERROR, sendContact } from '../lib/sendContact';
@@ -51,15 +51,7 @@ export function ContactoPage({ activePanel, onOpenPanel }: ContactoPageProps) {
 
   return (
     <section className="relative w-full min-h-screen bg-[#000000] text-white font-sans">
-      <video
-        src={HERO_VIDEO_URL}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="fixed inset-0 w-full h-full object-cover pointer-events-none"
-        aria-hidden="true"
-      />
+      <BackgroundVideo className="fixed inset-0" />
 
       <div
         className="fixed inset-0 bg-black/60 pointer-events-none"

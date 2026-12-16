@@ -1,9 +1,7 @@
+import { BackgroundVideo } from './BackgroundVideo';
 import { ArrowRight } from 'lucide-react';
 import { Navbar, type PanelKey } from './Navbar';
 import { ShinyText } from './ShinyText';
-
-export const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4';
 
 interface HeroSectionProps {
   activePanel: PanelKey;
@@ -17,15 +15,7 @@ export function HeroSection({ activePanel, onOpenPanel }: HeroSectionProps) {
       className="relative w-full h-screen overflow-hidden bg-[#000000] text-white font-sans"
     >
       {/* Full-screen looping video background */}
-      <video
-        src={HERO_VIDEO_URL}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        aria-hidden="true"
-      />
+      <BackgroundVideo className="absolute inset-0" />
 
       {/* Contrast scrim for text legibility across video frames */}
       <div
